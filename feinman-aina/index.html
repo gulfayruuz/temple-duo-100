@@ -42,6 +42,7 @@ fieldset{border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:1
 @media(min-width:940px){#student{grid-template-columns:minmax(240px,300px) minmax(0,1fr);align-items:start}#student>nav{grid-column:1;grid-row:2;grid-template-columns:1fr}#student nav button{text-align:start}#student>section{grid-column:2;grid-row:1/span 2}}
 @media(max-width:620px){body{padding:12px 0 28px}.wrap{width:calc(100% - 24px)}.hero{border-radius:24px}.hero::after{opacity:.45}#modes button{flex:1 1 120px}#modes label{order:-1;margin-inline-start:0;width:100%;justify-content:flex-end}.grid,.chain{grid-template-columns:1fr}.buttonrow>button{flex:1 1 100%}}
 @media print{body{background:white;padding:0}header,#modes,#setup,#status,#student>header,#student>nav,.buttonrow{display:none!important}#student{display:block}#student>section{border:0;box-shadow:none;padding:0}.wrap{width:100%}.panel{border:1px solid #aaa;break-inside:avoid}}
+.stage-help{margin-top:20px;padding:15px 16px;border:1px solid #d8c9fb;border-radius:15px;background:#f7f3ff;overflow-wrap:anywhere}.stage-help h4{margin:0 0 6px;font-size:1rem}.stage-help p{margin:0}.stage-help p+p{margin-top:9px}.stage-help strong{color:#43288b}@media print{.stage-help{display:none}}
 </style>
 </head>
 <body>
@@ -80,12 +81,14 @@ fieldset{border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:1
 <label class="field"><span data-i18n="25">Бастапқы жауап</span><textarea id="first" placeholder="Бұл тақырыпты алғаш естіген адамға қалай түсіндірер едіңіз? Бір мысал келтіріңіз."></textarea></label>
 <div class="panel"><strong><span data-i18n="26">Мәтінді толықтыру көмекшісі</span></strong><p id="stats" class="hint"></p><p id="coverage" class="hint"></p></div>
 <div class="buttonrow"><button data-stage="2"><span data-i18n="27">Келесі кезең</span></button></div>
+<aside class="stage-help" aria-labelledby="stage-help-title-1"><h4 id="stage-help-title-1"></h4><p id="stage-help-text-1"></p><p id="stage-help-example-1" hidden><strong></strong> <span></span></p></aside>
 </section>
 <section id="stage2" hidden>
 <h3 tabindex="-1"><span data-i18n="28">Ұғым → Қалай жұмыс істейді? → Нәтиже</span></h3>
 <p class="hint"><span data-i18n="29">Бір ұғымды алып, оның қалай жұмыс істейтінін және қандай нәтиже беретінін жазыңыз.</span></p>
 <div id="chains"></div>
 <div class="buttonrow"><button class="secondary" id="add-chain"><span data-i18n="30">Тізбек қосу</span></button><button data-stage="3"><span data-i18n="27">Келесі кезең</span></button></div>
+<aside class="stage-help" aria-labelledby="stage-help-title-2"><h4 id="stage-help-title-2"></h4><p id="stage-help-text-2"></p><p id="stage-help-example-2" hidden><strong></strong> <span></span></p></aside>
 </section>
 <section id="stage3" hidden>
 <h3 tabindex="-1"><span data-i18n="31">Қате түсінікті тауып, дәлелдеңіз</span></h3>
@@ -93,6 +96,7 @@ fieldset{border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:1
 <label class="field"><span data-i18n="32">Қате пікір</span><textarea id="claim"></textarea></label>
 <label class="field"><span data-i18n="33">Неліктен қате? Дұрыс жауапты мысалмен негіздеңіз</span><textarea id="proof"></textarea></label>
 <div class="buttonrow"><button data-stage="4"><span data-i18n="34">Жауапты қайта жазу</span></button></div>
+<aside class="stage-help" aria-labelledby="stage-help-title-3"><h4 id="stage-help-title-3"></h4><p id="stage-help-text-3"></p><p id="stage-help-example-3" hidden><strong></strong> <span></span></p></aside>
 </section>
 <section id="stage4" hidden>
 <h3 tabindex="-1"><span data-i18n="35">Түсіндірмеңізді қайта жазыңыз</span></h3>
@@ -100,11 +104,13 @@ fieldset{border:1px solid var(--line);border-radius:16px;margin:16px 0;padding:1
 <label class="field"><span data-i18n="37">Жаңартылған жауап</span><textarea id="revised" placeholder="Алдыңғы кезеңдерде тапқан ойларыңызды қосып, тақырыпты 2–3 сөйлеммен түсіндіріңіз."></textarea></label>
 <label class="field"><span data-i18n="38">Нені өзгерттіңіз және не үшін?</span><textarea id="reflection"></textarea></label>
 <div class="buttonrow"><button data-stage="5"><span data-i18n="39">Түсіну паспортын ашу</span></button></div>
+<aside class="stage-help" aria-labelledby="stage-help-title-4"><h4 id="stage-help-title-4"></h4><p id="stage-help-text-4"></p><p id="stage-help-example-4" hidden><strong></strong> <span></span></p></aside>
 </section>
 <section id="stage5" hidden>
 <h3 tabindex="-1"><span data-i18n="40">Түсіну паспорты</span></h3>
 <div id="report"></div>
 <div class="buttonrow"><button class="secondary" id="copy-report"><span data-i18n="41">Есепті көшіру</span></button><button id="print-report"><span data-i18n="42">Басып шығару / PDF</span></button></div>
+<aside class="stage-help" aria-labelledby="stage-help-title-5"><h4 id="stage-help-title-5"></h4><p id="stage-help-text-5"></p><p id="stage-help-example-5" hidden><strong></strong> <span></span></p></aside>
 </section>
 </section>
 </main>
@@ -216,7 +222,21 @@ function renderReport() {
     (index < 2 ? compare : report).append(box);
   });
 }
+const stageHelp = [["Қалай орындауға болады?","Как выполнить этот этап","How to complete this stage"],["Тақырыпты алғаш естіген адамға 2–3 сөйлеммен түсіндіріңіз. Бір қарапайым мысал келтіріңіз. Түсіндіру қиын болған тұсты кейін нақтылайсыз.","Представьте, что собеседник впервые слышит об этой теме. Объясните её своими словами в двух-трёх предложениях и приведите один простой пример. Если что-то пока трудно объяснить, вернитесь к этому на следующих этапах.","Imagine explaining the topic to someone new to it. Write two or three sentences in your own words and give one simple example. Revisit anything you find hard to explain in the next stages."],["Бір тірек ұғымды таңдаңыз. Бірінші өріске оның атауын, екінші өріске қалай жұмыс істейтінін, үшінші өріске қандай нәтиже беретінін жазыңыз.","Выберите одно опорное понятие. В первое поле впишите его название, во второе — как оно работает, в третье — что получается в результате.","Pick one key concept. In the first field, name it. In the second, explain how it works. In the third, describe the result."],["Бірінші өріске қате пікірді жазыңыз. Екінші өрісте оның неге қате екенін айтып, дұрыс түсінікті бір мысалмен көрсетіңіз.","В первое поле запишите ошибочное утверждение. Во втором объясните, почему оно неверно, и приведите пример, который это показывает.","Write the mistaken claim in the first field. In the second, explain why it is wrong and give an example that shows why."],["Алғашқы жауабыңызды оқып, оны алдыңғы кезеңдегі мысалмен нақтылаңыз. Соңғы өріске нені өзгерткеніңізді және оның себебін бір сөйлеммен жазыңыз.","Перечитайте первый ответ. Уточните его с помощью примера, который разобрали на предыдущих этапах. В последнем поле напишите одной фразой, что изменили и почему.","Read your first answer again. Use an example from the earlier stages to make it clearer. In the last field, say what you changed and why in one sentence."],["Екі жауабыңызды салыстырыңыз. Жаңа нұсқада қандай мысал не түсініктеме қосылғанын табыңыз. Нәтижені көшіріп алуға немесе PDF ретінде сақтауға болады.","Сравните первый и уточнённый ответы. Найдите, какой пример или какое объяснение появилось в новой версии. Итог можно скопировать или сохранить в PDF через меню печати.","Compare your first and revised answers. Find the example or explanation you added. You can copy the report or save it as a PDF from the print menu."],["Мысал","Пример","Example"]];
+const hashExamples = [["Хэш-кесте кілт арқылы мәнді табуға көмектеседі. Мысалы, кітап атауы бойынша оның сөре нөмірін табуға болады.","Хеш-таблица помогает найти значение по ключу. Например, по названию книги можно найти номер полки.","A hash table helps find a value by its key. For example, you can use a book title to find its shelf number."],["Хэш-функция → кілтке сәйкес ұяшықты есептейді → кесте мәнді сол ұяшықтан іздейді.","Хеш-функция → вычисляет номер ячейки по ключу → таблица ищет значение в этой ячейке.","Hash function → computes a bucket for the key → the table looks for the value in that bucket."],["«Екі түрлі кілт бір ұяшыққа түспейді» деген пікір қате. Екі кілт бір ұяшыққа түссе, коллизия пайда болады.","«Два разных ключа не попадут в одну ячейку» — ошибочное утверждение. Если два ключа попадают в одну ячейку, возникает коллизия.","“Two different keys never land in the same bucket” is mistaken. When two keys land in the same bucket, a collision occurs."],["«Хэш-функция кілтке сәйкес ұяшықты табады. Егер екі кілт бір ұяшыққа түссе, кесте оларды ажыратып, қажетті мәнді қайтарады». Өзгеріс: коллизияның қашан болатынын нақтыладым.","«Хеш-функция находит ячейку по ключу. Если два ключа попадают в одну ячейку, таблица различает их и возвращает нужное значение». Что изменилось: я объяснил, когда возникает коллизия.","“A hash function finds a bucket for the key. If two keys land in the same bucket, the table distinguishes them and returns the requested value.” I added when a collision can occur."],["Алғашқы жауапта кітаптың сөресін табу мысалы болды. Жаңартылған жауапта екі кілт бір ұяшыққа түскенде не болатыны түсіндірілді.","В первом ответе был пример с поиском книжной полки. В уточнённом ответе появилось объяснение, что происходит, когда два ключа попадают в одну ячейку.","The first answer gave a bookshelf example. The revision added what happens when two keys map to one bucket."]];
+function renderStageHelp(stage) {
+  const locale = ['kk','ru','en'].indexOf(language);
+  fill('stage-help-title-' + stage, stageHelp[0][locale]);
+  fill('stage-help-text-' + stage, stageHelp[stage][locale]);
+  const example = el('stage-help-example-' + stage);
+  example.hidden = !topic || !['Хэш-кестелер','Хеш-таблицы','Hash tables'].includes(topic[1]);
+  if (!example.hidden) {
+    example.querySelector('strong').textContent = stageHelp[6][locale] + ':';
+    example.querySelector('span').textContent = hashExamples[stage-1][locale];
+  }
+}
 function go(stage, focus = true) {
+  renderStageHelp(stage);
   activeStage = stage;
   for (let index = 1; index <= 5; index++) el('stage' + index).hidden = index !== stage;
   document.querySelectorAll('nav [data-stage]').forEach(button => {
@@ -317,6 +337,7 @@ function applyLanguage() {
     element.querySelector('button').textContent=t('Тізбекті өшіру');
   }
   if (topic) {
+    renderStageHelp(activeStage);
     fill('display-trap',topic[3] || t('Осы тақырыпта жиі кездесетін бір қате пікірді өзіңіз таңдаңыз.'));
     updateAssistant();
     if (activeStage === 4) fill('first-preview',val('first') || empty());
