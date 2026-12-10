@@ -25,83 +25,89 @@ fieldset{border:1px solid var(--line);border-radius:10px;margin:16px 0;padding:1
 </style>
 </head>
 <body>
-<header class="hero"><div class="wrap"><h1>Фейнман Айнасы</h1><p>Терең түсіну зертханасы</p></div></header>
+<header class="hero"><div class="wrap"><h1><span data-i18n="0">Фейнман Айнасы</span></h1><p><span data-i18n="1">Терең түсіну зертханасы</span></p></div></header>
 <main class="wrap">
-<div class="toolbar" id="modes">
-<button type="button" id="setup-mode" class="secondary">Тақырып баптауы</button>
-<button type="button" id="student-mode">Студент зертханасы</button>
+<div class="toolbar" id="modes"><label style="display:flex;align-items:center;gap:8px"><span aria-hidden="true">🌐</span><select id="language" aria-label="Language" style="width:auto;margin:0"><option value="kk">Қазақша</option><option value="ru">Русский</option><option value="en">English</option></select></label>
+<button type="button" id="setup-mode" class="secondary"><span data-i18n="2">Тақырып баптауы</span></button>
+<button type="button" id="student-mode"><span data-i18n="3">Студент зертханасы</span></button>
 </div>
 <p id="status" class="status" role="status"></p>
 <section class="card" id="setup">
-<h2>Оқу тақырыбын құрастыру</h2>
+<h2><span data-i18n="4">Оқу тақырыбын құрастыру</span></h2>
 <form id="settings">
 <label class="field">Дайын тақырып
-<select id="preset"><option value="">Өз тақырыбым</option><option value="interface">Интерфейстегі кері байланыс</option><option value="hash">Хэш-кестелер</option><option value="market">Сұраныс пен ұсыныс</option></select></label>
-<label class="field">Пән немесе модуль<input id="subject" required maxlength="160"></label>
-<label class="field">Сабақ тақырыбы<input id="topic" required maxlength="180"></label>
-<label class="field">Тірек ұғымдар (үтірмен бөлінген 3–5 ұғым)<input id="terms" required maxlength="350"></label>
-<label class="field">Бақылау сұрағы немесе жиі кездесетін қате түсінік<textarea id="trap" maxlength="500"></textarea></label>
-<div class="buttonrow"><button type="submit">Тапсырманы бастау</button><button type="button" class="secondary" id="share">Тақырып сілтемесін көшіру</button></div>
+<select id="preset"><option value="" data-i18n="6">Өз тақырыбым</option><option value="interface" data-i18n="7">Интерфейстегі кері байланыс</option><option value="hash" data-i18n="8">Хэш-кестелер</option><option value="market" data-i18n="9">Сұраныс пен ұсыныс</option></select></label>
+<label class="field"><span data-i18n="10">Пән немесе модуль</span><input id="subject" required maxlength="160"></label>
+<label class="field"><span data-i18n="11">Сабақ тақырыбы</span><input id="topic" required maxlength="180"></label>
+<label class="field"><span data-i18n="12">Тірек ұғымдар (үтірмен бөлінген 3–5 ұғым)</span><input id="terms" required maxlength="350"></label>
+<label class="field"><span data-i18n="13">Бақылау сұрағы немесе жиі кездесетін қате түсінік</span><textarea id="trap" maxlength="500"></textarea></label>
+<div class="buttonrow"><button type="submit"><span data-i18n="14">Тапсырманы бастау</span></button><button type="button" class="secondary" id="share"><span data-i18n="15">Тақырып сілтемесін көшіру</span></button></div>
 </form>
 </section>
 <section class="card" id="student" hidden>
 <header>
 <p class="hint" id="display-subject"></p><h2 id="display-topic"></h2><div id="badges"></div>
-<label class="field">Аты-жөні және тобы (міндетті емес)<input id="name" autocomplete="off"></label>
+<label class="field"><span data-i18n="16">Аты-жөні және тобы (міндетті емес)</span><input id="name" autocomplete="off"></label>
 <label for="progress">Тапсырманың орындалуы <strong id="percent">0%</strong></label>
 <progress id="progress" max="100" value="0"></progress>
-<p class="hint">Пайыз толтырылған кезеңдерді көрсетеді. Жауаптың мазмұнын мысал мен дәлел арқылы бағалаңыз.</p>
+<p class="hint"><span data-i18n="18">Пайыз толтырылған кезеңдерді көрсетеді. Жауаптың мазмұнын мысал мен дәлел арқылы бағалаңыз.</span></p>
 </header>
 <nav class="toolbar" aria-label="Тапсырма кезеңдері">
-<button data-stage="1">1. Түсіндір</button><button data-stage="2">2. Байланыстыр</button><button data-stage="3">3. Дәлелде</button><button data-stage="4">4. Қайта жаз</button><button data-stage="5">Паспорт</button>
+<button data-stage="1"><span data-i18n="19">1. Түсіндір</span></button><button data-stage="2"><span data-i18n="20">2. Байланыстыр</span></button><button data-stage="3"><span data-i18n="21">3. Дәлелде</span></button><button data-stage="4"><span data-i18n="22">4. Қайта жаз</span></button><button data-stage="5"><span data-i18n="23">Паспорт</span></button>
 </nav>
 <section id="stage1">
-<h3 tabindex="-1">Тақырыпты өз сөзіңізбен түсіндіріңіз</h3>
-<label class="field">Бастапқы жауап<textarea id="first" placeholder="Бұл тақырыпты алғаш естіген адамға қалай түсіндірер едіңіз? Бір мысал келтіріңіз."></textarea></label>
-<div class="panel"><strong>Мәтінді толықтыру көмекшісі</strong><p id="stats" class="hint"></p><p id="coverage" class="hint"></p></div>
-<div class="buttonrow"><button data-stage="2">Келесі кезең</button></div>
+<h3 tabindex="-1"><span data-i18n="24">Тақырыпты өз сөзіңізбен түсіндіріңіз</span></h3>
+<label class="field"><span data-i18n="25">Бастапқы жауап</span><textarea id="first" placeholder="Бұл тақырыпты алғаш естіген адамға қалай түсіндірер едіңіз? Бір мысал келтіріңіз."></textarea></label>
+<div class="panel"><strong><span data-i18n="26">Мәтінді толықтыру көмекшісі</span></strong><p id="stats" class="hint"></p><p id="coverage" class="hint"></p></div>
+<div class="buttonrow"><button data-stage="2"><span data-i18n="27">Келесі кезең</span></button></div>
 </section>
 <section id="stage2" hidden>
-<h3 tabindex="-1">Ұғым → Қалай жұмыс істейді? → Нәтиже</h3>
-<p class="hint">Бір ұғымды алып, оның қалай жұмыс істейтінін және қандай нәтиже беретінін жазыңыз.</p>
+<h3 tabindex="-1"><span data-i18n="28">Ұғым → Қалай жұмыс істейді? → Нәтиже</span></h3>
+<p class="hint"><span data-i18n="29">Бір ұғымды алып, оның қалай жұмыс істейтінін және қандай нәтиже беретінін жазыңыз.</span></p>
 <div id="chains"></div>
-<div class="buttonrow"><button class="secondary" id="add-chain">Тізбек қосу</button><button data-stage="3">Келесі кезең</button></div>
+<div class="buttonrow"><button class="secondary" id="add-chain"><span data-i18n="30">Тізбек қосу</span></button><button data-stage="3"><span data-i18n="27">Келесі кезең</span></button></div>
 </section>
 <section id="stage3" hidden>
-<h3 tabindex="-1">Қате түсінікті тауып, дәлелдеңіз</h3>
+<h3 tabindex="-1"><span data-i18n="31">Қате түсінікті тауып, дәлелдеңіз</span></h3>
 <p class="panel" id="display-trap"></p>
-<label class="field">Қате пікір<textarea id="claim"></textarea></label>
-<label class="field">Неліктен қате? Дұрыс жауапты мысалмен негіздеңіз<textarea id="proof"></textarea></label>
-<div class="buttonrow"><button data-stage="4">Жауапты қайта жазу</button></div>
+<label class="field"><span data-i18n="32">Қате пікір</span><textarea id="claim"></textarea></label>
+<label class="field"><span data-i18n="33">Неліктен қате? Дұрыс жауапты мысалмен негіздеңіз</span><textarea id="proof"></textarea></label>
+<div class="buttonrow"><button data-stage="4"><span data-i18n="34">Жауапты қайта жазу</span></button></div>
 </section>
 <section id="stage4" hidden>
-<h3 tabindex="-1">Түсіндірмеңізді қайта жазыңыз</h3>
-<div class="panel"><strong>Бастапқы жауабыңыз</strong><p class="answer" id="first-preview"></p></div>
-<label class="field">Жаңартылған жауап<textarea id="revised" placeholder="Алдыңғы кезеңдерде тапқан ойларыңызды қосып, тақырыпты 2–3 сөйлеммен түсіндіріңіз."></textarea></label>
-<label class="field">Нені өзгерттіңіз және не үшін?<textarea id="reflection"></textarea></label>
-<div class="buttonrow"><button data-stage="5">Түсіну паспортын ашу</button></div>
+<h3 tabindex="-1"><span data-i18n="35">Түсіндірмеңізді қайта жазыңыз</span></h3>
+<div class="panel"><strong><span data-i18n="36">Бастапқы жауабыңыз</span></strong><p class="answer" id="first-preview"></p></div>
+<label class="field"><span data-i18n="37">Жаңартылған жауап</span><textarea id="revised" placeholder="Алдыңғы кезеңдерде тапқан ойларыңызды қосып, тақырыпты 2–3 сөйлеммен түсіндіріңіз."></textarea></label>
+<label class="field"><span data-i18n="38">Нені өзгерттіңіз және не үшін?</span><textarea id="reflection"></textarea></label>
+<div class="buttonrow"><button data-stage="5"><span data-i18n="39">Түсіну паспортын ашу</span></button></div>
 </section>
 <section id="stage5" hidden>
-<h3 tabindex="-1">Түсіну паспорты</h3>
+<h3 tabindex="-1"><span data-i18n="40">Түсіну паспорты</span></h3>
 <div id="report"></div>
-<div class="buttonrow"><button class="secondary" id="copy-report">Есепті көшіру</button><button id="print-report">Басып шығару / PDF</button></div>
+<div class="buttonrow"><button class="secondary" id="copy-report"><span data-i18n="41">Есепті көшіру</span></button><button id="print-report"><span data-i18n="42">Басып шығару / PDF</span></button></div>
 </section>
 </section>
 </main>
 <script>
 'use strict';
+const dictionary={"Фейнман Айнасы":["Зеркало Фейнмана","Feynman Mirror"],"Терең түсіну зертханасы":["Лаборатория понимания","Understanding Lab"],"Тақырып баптауы":["Настройка темы","Topic setup"],"Студент зертханасы":["Режим студента","Student workspace"],"Оқу тақырыбын құрастыру":["Создание задания","Create a learning task"],"Дайын тақырып":["Готовая тема","Sample topic"],"Өз тақырыбым":["Своя тема","Custom topic"],"Интерфейстегі кері байланыс":["Обратная связь в интерфейсе","Interface feedback"],"Хэш-кестелер":["Хеш-таблицы","Hash tables"],"Сұраныс пен ұсыныс":["Спрос и предложение","Supply and demand"],"Пән немесе модуль":["Предмет или модуль","Subject or module"],"Сабақ тақырыбы":["Тема урока","Lesson topic"],"Тірек ұғымдар (үтірмен бөлінген 3–5 ұғым)":["Опорные понятия (3–5 через запятую)","Key concepts (3–5, separated by commas)"],"Бақылау сұрағы немесе жиі кездесетін қате түсінік":["Проверочный вопрос или распространённое заблуждение","Check question or common misconception"],"Тапсырманы бастау":["Начать задание","Start task"],"Тақырып сілтемесін көшіру":["Скопировать ссылку на задание","Copy task link"],"Аты-жөні және тобы (міндетті емес)":["Имя и группа (необязательно)","Name and group (optional)"],"Тапсырманың орындалуы":["Выполнение задания","Task progress"],"Пайыз толтырылған кезеңдерді көрсетеді. Жауаптың мазмұнын мысал мен дәлел арқылы бағалаңыз.":["Процент показывает долю заполненных этапов. Оценивайте ответ по примеру и аргументации.","The percentage shows how many stages are complete. Assess the answer using its example and reasoning."],"1. Түсіндір":["1. Объясните","1. Explain"],"2. Байланыстыр":["2. Свяжите","2. Connect"],"3. Дәлелде":["3. Докажите","3. Justify"],"4. Қайта жаз":["4. Перепишите","4. Rewrite"],"Паспорт":["Паспорт","Passport"],"Тақырыпты өз сөзіңізбен түсіндіріңіз":["Объясните тему своими словами","Explain the topic in your own words"],"Бастапқы жауап":["Первый ответ","First answer"],"Мәтінді толықтыру көмекшісі":["Подсказки для доработки","Writing prompts"],"Келесі кезең":["Следующий этап","Next stage"],"Ұғым → Қалай жұмыс істейді? → Нәтиже":["Понятие → Как работает? → Результат","Concept → How it works → Result"],"Бір ұғымды алып, оның қалай жұмыс істейтінін және қандай нәтиже беретінін жазыңыз.":["Выберите понятие. Напишите, как оно работает и к чему приводит.","Choose one concept. Explain how it works and what result it produces."],"Тізбек қосу":["Добавить цепочку","Add a chain"],"Қате түсінікті тауып, дәлелдеңіз":["Найдите ошибку и объясните её","Identify and explain a misconception"],"Қате пікір":["Ошибочное мнение","Misconception"],"Неліктен қате? Дұрыс жауапты мысалмен негіздеңіз":["Почему это ошибка? Обоснуйте верный ответ примером","Why is it wrong? Support the correct answer with an example"],"Жауапты қайта жазу":["Переписать ответ","Rewrite your answer"],"Түсіндірмеңізді қайта жазыңыз":["Перепишите своё объяснение","Rewrite your explanation"],"Бастапқы жауабыңыз":["Ваш первый ответ","Your first answer"],"Жаңартылған жауап":["Уточнённый ответ","Revised answer"],"Нені өзгерттіңіз және не үшін?":["Что вы изменили и почему?","What did you change and why?"],"Түсіну паспортын ашу":["Открыть паспорт понимания","Open the understanding passport"],"Түсіну паспорты":["Паспорт понимания","Understanding passport"],"Есепті көшіру":["Скопировать отчёт","Copy report"],"Басып шығару / PDF":["Печать / PDF","Print / PDF"],"Бұл тақырыпты алғаш естіген адамға қалай түсіндірер едіңіз? Бір мысал келтіріңіз.":["Как бы вы объяснили тему новичку? Приведите один пример.","How would you explain this topic to a beginner? Give one example."],"Алдыңғы кезеңдерде тапқан ойларыңызды қосып, тақырыпты 2–3 сөйлеммен түсіндіріңіз.":["Используйте идеи из предыдущих этапов и объясните тему в двух-трёх предложениях.","Use ideas from the previous stages and explain the topic in two or three sentences."],"Тапсырма кезеңдері":["Этапы задания","Task stages"],"Жауап енгізілмеген.":["Ответ пока не введён.","No answer entered."],"Логикалық тізбек":["Логическая цепочка","Reasoning chain"],"Ұғым":["Понятие","Concept"],"Қалай жұмыс істейді?":["Как работает?","How does it work?"],"Практикалық нәтиже":["Практический результат","Practical result"],"Тізбекті өшіру":["Удалить цепочку","Remove chain"],"Сөз саны: ":["Слов: ","Words: "],". Ұсынылатын көлем — кемінде 25 сөз.":[". Рекомендуемый объём — не менее 25 слов.",". Aim for at least 25 words."],"Мәтінде дәл осы түрде табылмаған тірек ұғымдар: ":["Опорные понятия, которые не найдены в таком написании: ","Key concepts not found in this exact form: "],"Барлық тірек ұғым мәтінде кездеседі.":["В тексте есть все опорные понятия.","All key concepts appear in the text."],"Нені өзгерттім және не үшін?":["Что я изменил и почему?","What I changed and why"],"Логикалық байланыс":["Логическая связь","Reasoning chain"],"Дәлел және дұрыс нұсқа":["Обоснование и верный ответ","Reasoning and corrected answer"],"Осы тақырыпта жиі кездесетін бір қате пікірді өзіңіз таңдаңыз.":["Выберите распространённое заблуждение по этой теме.","Choose a common misconception about this topic."],"Пән мен тақырыпты жазыңыз. Үтірмен бөлінген 3–5 түрлі тірек ұғым енгізіңіз.":["Укажите предмет, тему и 3–5 разных опорных понятий через запятую.","Enter a subject, a topic and 3–5 distinct concepts separated by commas."],"Жаңа тақырыпты бастасаңыз, ағымдағы жауаптар өшеді. Жалғастыру керек пе?":["При смене темы текущие ответы очистятся. Продолжить?","Starting a new topic clears the current answers. Continue?"],"Мәтінді қолмен көшіріңіз":["Скопируйте текст вручную","Copy the text manually"],"Ортақ сілтеме жасау үшін осы бетті веб-сайттан ашыңыз.":["Чтобы создать ссылку, откройте эту страницу на сайте.","Open this page online to create a shareable link."],"Тақырып сілтемесі көшірілді.":["Ссылка на задание скопирована.","Task link copied."],"Есеп көшірілді.":["Отчёт скопирован.","Report copied."],"Тақырып сілтемесі жарамсыз. Дайын үлгіні таңдаңыз.":["Ссылка недействительна. Выберите готовую тему.","This task link is invalid. Choose a sample topic."],"Графикалық интерфейстерді жобалау":["Проектирование графических интерфейсов","Graphical interface design"],"Пайдаланушы әрекетіне кері байланыс":["Обратная связь на действия пользователя","Feedback on user actions"],"Кері байланыс, Күй индикаторы, Кідіріс уақыты, Айқындылық":["Обратная связь, Индикатор состояния, Задержка, Ясность","Feedback, Status indicator, Delay, Clarity"],"«Кері байланыс тек қате туралы қызыл ескерту түрінде беріледі». Бұл пікір неліктен қате?":["«Обратная связь бывает только в виде красного сообщения об ошибке». Почему это неверно?","“Feedback only comes as a red error message.” Why is that wrong?"],"Бағдарламалау":["Программирование","Programming"],"Кілт, Хэш-функция, Коллизия, Мән":["Ключ, Хеш-функция, Коллизия, Значение","Key, Hash function, Collision, Value"],"«Әртүрлі кілттердің хэш мәні әрқашан әртүрлі болады». Бұл пікірді мысалмен тексеріңіз.":["«У разных ключей всегда разные хеши». Проверьте утверждение на примере.","“Different keys always have different hashes.” Test that claim with an example."],"Экономика":["Экономика","Economics"],"Сұраныс пен ұсыныс тепе-теңдігі":["Равновесие спроса и предложения","Supply and demand equilibrium"],"Сұраныс, Ұсыныс, Баға, Тепе-теңдік":["Спрос, Предложение, Цена, Равновесие","Demand, Supply, Price, Equilibrium"],"«Баға өскенде тең жағдайларда сатып алушылар көбірек тауар алады». Бұл пікірді мысалмен тексеріңіз.":["«При росте цены покупатели приобретают больше товара, если прочие условия равны». Проверьте утверждение на примере.","“When price rises, buyers purchase more if other conditions stay the same.” Test that claim with an example."]};
+const keys=Object.keys(dictionary);
+let language='kk';
+try { const saved=new URL(location.href).searchParams.get('lang') || localStorage.getItem('feinman-language'); if(['kk','ru','en'].includes(saved))language=saved; } catch {}
+const t=key=>dictionary[key]?.[['ru','en'].indexOf(language)]??key;
+
 const el = id => document.getElementById(id);
 const val = id => el(id).value.trim();
 const fill = (id, text) => { el(id).textContent = text; };
-const presets = {
-  interface: ['Графикалық интерфейстерді жобалау','Пайдаланушы әрекетіне кері байланыс','Кері байланыс, Күй индикаторы, Кідіріс уақыты, Айқындылық','«Кері байланыс тек қате туралы қызыл ескерту түрінде беріледі». Бұл пікір неліктен қате?'],
-  hash: ['Бағдарламалау','Хэш-кестелер','Кілт, Хэш-функция, Коллизия, Мән','«Әртүрлі кілттердің хэш мәні әрқашан әртүрлі болады». Бұл пікірді мысалмен тексеріңіз.'],
-  market: ['Экономика','Сұраныс пен ұсыныс тепе-теңдігі','Сұраныс, Ұсыныс, Баға, Тепе-теңдік','«Баға өскенде тең жағдайларда сатып алушылар көбірек тауар алады». Бұл пікірді мысалмен тексеріңіз.']
-};
+const presets = () => ({
+  interface: [t("Графикалық интерфейстерді жобалау"),t("Пайдаланушы әрекетіне кері байланыс"),t("Кері байланыс, Күй индикаторы, Кідіріс уақыты, Айқындылық"),t("«Кері байланыс тек қате туралы қызыл ескерту түрінде беріледі». Бұл пікір неліктен қате?")],
+  hash: [t("Бағдарламалау"),t("Хэш-кестелер"),t("Кілт, Хэш-функция, Коллизия, Мән"),t("«Әртүрлі кілттердің хэш мәні әрқашан әртүрлі болады». Бұл пікірді мысалмен тексеріңіз.")],
+  market: [t("Экономика"),t("Сұраныс пен ұсыныс тепе-теңдігі"),t("Сұраныс, Ұсыныс, Баға, Тепе-теңдік"),t("«Баға өскенде тең жағдайларда сатып алушылар көбірек тауар алады». Бұл пікірді мысалмен тексеріңіз.")]
+});
 const settings = ['subject','topic','terms','trap'];
 let topic;
 let activeStage = 1;
-const empty = 'Жауап енгізілмеген.';
+const empty = () => t("Жауап енгізілмеген.");
 function configure(values) {
   settings.forEach((id, index) => { el(id).value = values[index]; });
 }
@@ -109,7 +115,7 @@ function readTopic() {
   if (!el('settings').reportValidity()) return null;
   const terms = [...new Set(val('terms').split(',').map(term => term.trim()).filter(Boolean))];
   if (!val('subject') || !val('topic') || terms.length < 3 || terms.length > 5) {
-    fill('status','Пән мен тақырыпты жазыңыз. Үтірмен бөлінген 3–5 түрлі тірек ұғым енгізіңіз.');
+    fill('status',t("Пән мен тақырыпты жазыңыз. Үтірмен бөлінген 3–5 түрлі тірек ұғым енгізіңіз."));
     return null;
   }
   return [val('subject'), val('topic'), terms.join(', '), val('trap')];
@@ -117,11 +123,11 @@ function readTopic() {
 function addChain() {
   const group = document.createElement('fieldset');
   const legend = document.createElement('legend');
-  legend.textContent = 'Логикалық тізбек';
+  legend.textContent = t("Логикалық тізбек");
   group.append(legend);
   const row = document.createElement('div');
   row.className = 'chain';
-  for (const title of ['Ұғым','Қалай жұмыс істейді?','Практикалық нәтиже']) {
+  for (const title of [t("Ұғым"),t("Қалай жұмыс істейді?"),t("Практикалық нәтиже")]) {
     const label = document.createElement('label');
     label.textContent = title;
     label.append(document.createElement('input'));
@@ -131,7 +137,7 @@ function addChain() {
   const remove = document.createElement('button');
   remove.type = 'button';
   remove.className = 'secondary';
-  remove.textContent = 'Тізбекті өшіру';
+  remove.textContent = t("Тізбекті өшіру");
   remove.onclick = () => {
     group.remove();
     if (!el('chains').children.length) addChain();
@@ -152,20 +158,20 @@ function updateProgress() {
 function updateAssistant() {
   const answer = val('first');
   const words = answer.match(/[\p{L}\p{N}]+(?:[-’'][\p{L}\p{N}]+)*/gu) || [];
-  fill('stats','Сөз саны: ' + words.length + '. Ұсынылатын көлем — кемінде 25 сөз.');
+  fill('stats',t("Сөз саны: ") + words.length + t(". Ұсынылатын көлем — кемінде 25 сөз."));
   if (!topic) return;
   const normalized = answer.toLocaleLowerCase('kk');
   const missing = topic[2].split(', ').filter(term => !normalized.includes(term.toLocaleLowerCase('kk')));
-  fill('coverage', missing.length ? 'Мәтінде дәл осы түрде табылмаған тірек ұғымдар: ' + missing.join(', ') : 'Барлық тірек ұғым мәтінде кездеседі.');
+  fill('coverage', missing.length ? t("Мәтінде дәл осы түрде табылмаған тірек ұғымдар: ") + missing.join(', ') : t("Барлық тірек ұғым мәтінде кездеседі."));
 }
 function reportSections() {
   return [
-    ['Бастапқы жауап',val('first')],
-    ['Жаңартылған жауап',val('revised')],
-    ['Нені өзгерттім және не үшін?',val('reflection')],
-    ['Логикалық байланыс',chains().filter(row => row.some(Boolean)).map(row => row.map(item => item || '…').join(' → ')).join('\n')],
-    ['Қате пікір',val('claim')],
-    ['Дәлел және дұрыс нұсқа',val('proof')]
+    [t("Бастапқы жауап"),val('first')],
+    [t("Жаңартылған жауап"),val('revised')],
+    [t("Нені өзгерттім және не үшін?"),val('reflection')],
+    [t("Логикалық байланыс"),chains().filter(row => row.some(Boolean)).map(row => row.map(item => item || '…').join(' → ')).join('\n')],
+    [t("Қате пікір"),val('claim')],
+    [t("Дәлел және дұрыс нұсқа"),val('proof')]
   ];
 }
 function renderReport() {
@@ -185,7 +191,7 @@ function renderReport() {
     label.textContent = title;
     const answer = document.createElement('p');
     answer.className = 'answer';
-    answer.textContent = content || empty;
+    answer.textContent = content || empty();
     box.append(label, answer);
     (index < 2 ? compare : report).append(box);
   });
@@ -197,14 +203,14 @@ function go(stage, focus = true) {
     if (Number(button.dataset.stage) === stage) button.setAttribute('aria-current','step');
     else button.removeAttribute('aria-current');
   });
-  if (stage === 4) fill('first-preview', val('first') || empty);
+  if (stage === 4) fill('first-preview', val('first') || empty());
   if (stage === 5) renderReport();
   if (focus) el('stage' + stage).querySelector('h3').focus();
 }
 function start(values) {
   const changed = JSON.stringify(values) !== JSON.stringify(topic);
   if (topic && changed && [...document.querySelectorAll('#student input, #student textarea')].some(input => input.value.trim())
-    && !window.confirm('Жаңа тақырыпты бастасаңыз, ағымдағы жауаптар өшеді. Жалғастыру керек пе?')) return;
+    && !window.confirm(t("Жаңа тақырыпты бастасаңыз, ағымдағы жауаптар өшеді. Жалғастыру керек пе?"))) return;
   topic = values;
   if (changed) {
     for (const id of ['name','first','claim','proof','revised','reflection']) el(id).value = '';
@@ -219,7 +225,7 @@ function start(values) {
     badge.textContent = term;
     return badge;
   }));
-  fill('display-trap', values[3] || 'Осы тақырыпта жиі кездесетін бір қате пікірді өзіңіз таңдаңыз.');
+  fill('display-trap', values[3] || t("Осы тақырыпта жиі кездесетін бір қате пікірді өзіңіз таңдаңыз."));
   fill('status','');
   el('setup').hidden = true;
   el('student').hidden = false;
@@ -232,11 +238,11 @@ async function copy(text, message) {
     await navigator.clipboard.writeText(text);
     fill('status', message);
   } catch {
-    window.prompt('Мәтінді қолмен көшіріңіз', text);
+    window.prompt(t("Мәтінді қолмен көшіріңіз"), text);
   }
 }
 el('preset').onchange = event => {
-  configure(presets[event.target.value] || ['', '', '', '']);
+  configure(presets()[event.target.value] || ['', '', '', '']);
   fill('status','');
 };
 el('settings').onsubmit = event => {
@@ -257,12 +263,13 @@ el('share').onclick = () => {
   const values = readTopic();
   if (!values) return;
   if (location.protocol === 'file:') {
-    fill('status','Ортақ сілтеме жасау үшін осы бетті веб-сайттан ашыңыз.');
+    fill('status',t("Ортақ сілтеме жасау үшін осы бетті веб-сайттан ашыңыз."));
     return;
   }
   const url = new URL(location.href);
+  url.searchParams.set('lang',language);
   url.hash = new URLSearchParams({task:JSON.stringify(values)}).toString();
-  copy(url.href,'Тақырып сілтемесі көшірілді.');
+  copy(url.href,t("Тақырып сілтемесі көшірілді."));
 };
 el('add-chain').onclick = addChain;
 el('student').addEventListener('input', event => {
@@ -273,10 +280,42 @@ el('student').addEventListener('input', event => {
 document.querySelectorAll('[data-stage]').forEach(button => {
   button.onclick = () => go(Number(button.dataset.stage));
 });
-el('copy-report').onclick = () => copy(['Түсіну паспорты',topic[0],topic[1],val('name'),...reportSections().map(([title, content]) => title + '\n' + (content || empty))].filter(Boolean).join('\n\n'),'Есеп көшірілді.');
+el('copy-report').onclick = () => copy([t("Түсіну паспорты"),topic[0],topic[1],val('name'),...reportSections().map(([title, content]) => title + '\n' + (content || empty()))].filter(Boolean).join('\n\n'),t("Есеп көшірілді."));
 el('print-report').onclick = () => window.print();
+function applyLanguage() {
+  document.documentElement.lang = language;
+  document.title = t('Фейнман Айнасы') + ' — ' + t('Терең түсіну зертханасы');
+  for (const element of document.querySelectorAll('[data-i18n]')) element.textContent = t(keys[Number(element.dataset.i18n)]);
+  for (const [element, attribute, value] of localizedAttributes) element.setAttribute(attribute,t(value));
+  for (const element of el('chains').children) {
+    element.querySelector('legend').textContent = t('Логикалық тізбек');
+    [...element.querySelectorAll('label')].forEach((label,i) => {label.firstChild.nodeValue=t(['Ұғым','Қалай жұмыс істейді?','Практикалық нәтиже'][i]);});
+    element.querySelector('button').textContent=t('Тізбекті өшіру');
+  }
+  if (topic) {
+    fill('display-trap',topic[3] || t('Осы тақырыпта жиі кездесетін бір қате пікірді өзіңіз таңдаңыз.'));
+    updateAssistant();
+    if (activeStage === 4) fill('first-preview',val('first') || empty());
+    if (activeStage === 5) renderReport();
+  }
+}
+const localizedAttributes = [...document.querySelectorAll('[placeholder], nav[aria-label]')].map(element => {
+  const attribute = element.hasAttribute('placeholder') ? 'placeholder' : 'aria-label';
+  return [element,attribute,element.getAttribute(attribute)];
+});
+el('language').value=language;
+el('language').onchange=event=>{
+  const preset=el('preset').value;
+  const unchanged=preset && settings.every((id,i)=>el(id).value===presets()[preset][i]);
+  language=event.target.value;
+  try { localStorage.setItem('feinman-language',language); } catch {}
+  if(unchanged) configure(presets()[preset]);
+  fill('status','');
+  applyLanguage();
+};
+applyLanguage();
 el('preset').value = 'interface';
-configure(presets.interface);
+configure(presets().interface);
 const shared = new URLSearchParams(location.hash.slice(1)).get('task');
 if (shared) {
   try {
@@ -287,7 +326,7 @@ if (shared) {
     const valid = readTopic();
     if (valid) start(valid);
   } catch {
-    fill('status','Тақырып сілтемесі жарамсыз. Дайын үлгіні таңдаңыз.');
+    fill('status',t("Тақырып сілтемесі жарамсыз. Дайын үлгіні таңдаңыз."));
   }
 }
 </script>
